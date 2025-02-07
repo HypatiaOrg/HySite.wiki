@@ -32,6 +32,15 @@ https://docs.docker.com/engine/install/
 # Editors
 Consider picking a code editor to help you write and execute your code. The code in HySite is text files, so there are many options and no wrong answers. 
 
-too be continued... 
+## PyCharm
+Pycharm is a Python-specific editor from JetBrains. This is the default editor for the HypatiaCatalog scientists and developers. The major downside to PyCharm (and JetBrains products) is their cost. However, you can [apply for a free license](https://www.jetbrains.com/shop/eform/students) if you are a student or teacher using your **.edu** email address. After obtaining a license, download [Pycharm-Professional](https://www.jetbrains.com/pycharm/download).
+
+## VScode
+
+[VScode](https://code.visualstudio.com/) is free and has many features and plugins professional developers use. It is a good, fully-featured alternative to PyCharm.
+
+# Git
+Git is version control software, a tool to track changes made to code, allowing many people to edit and share without safely overwriting changes made by others. It also allows you to go back to previous versions of your code, eliminating the need to save multiple versions of the same file with only minor changes. This reduced the complexity of code file management, which means more time for fun. 
+
 
 
