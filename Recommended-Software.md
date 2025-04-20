@@ -42,10 +42,14 @@ Pycharm is a Python-specific editor from JetBrains. This is the default editor f
 # Git
 Git is version control software, a tool to track changes made to code, allowing many people to edit and share code without safely overwriting changes made by others. It also allows you to go back to previous versions of your code, eliminating the need to save multiple versions of the same file with only minor changes. This reduces the complexity of code file management, which means more time for fun and less time searching through files looking for what you need.
 
-Download Git at [https://git-scm.com/downloads](https://git-scm.com/downloads)
+For more motivation, see:
+[Why-Git-and-GitHub?](https://github.com/HypatiaOrg/HySite/wiki/Why-Git-and-GitHub%3F)
+
+Or to jump into installation and configuration:
+[Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub)
 
 > [!TIP]
-> A Git-**repository** is a collation of files that are version-controlled by Git
+> A Git-**repository** is a collection of files that are version-controlled by Git
 
 # GitHub
 You may notice that this Wiki page is on GitHub. GitHub is a web-based service that hosts git repositories. The main problem GitHub solves for the HypatiaCatalog team is how to synchronize the git-repositories (code files) across multiple computers and users. However, GitHub does a lot more and enables us to share (and showcase) the HypatiaCatalog code with the rest of the world. Sign up at [github.com/](https://github.com/)
