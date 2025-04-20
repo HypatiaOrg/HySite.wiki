@@ -49,69 +49,10 @@ docker compose up --build
 Use `control-c` to stop the server and free up the terminal
 
 # Update 2/4: Commit and push the changes to the repository in GitHub
-Before rebuilding containers on the server,
-all changes must be pushed to the GitHub Repository and must be on the main branch
-or the caleb/no-api branch for the Web2py repository.
+Before rebuilding containers on the server, all changes must be pushed to the GitHub Repository and must be on the `main` branch.
 
-## Optional: switch to a new branch
-```bash
-git checkout -b <branch-name>
-````
-
-for example, to switch to a branch called `update-data`
-```bash
-git checkout -b update-data
-```
-
-## check file changes with git status
-```bash
-git status
-```
-
-## Add the changes to the git repository
-`<files>`  is a list of files that you want to commit,
-these could be changed files, new files, or deleted files.
-```bash
-git add <files>
-```
-
-## Verify that the changes have been staged (added)
-```bash  
-git status
-```
-
-## commit the changes with a message
-```bash
-git commit -m "A message about the changes"
-```
-
-## push the changes to the repository
-```bash
-git push
-```
-
-> [!Note]
-> You can confirm your changes by looking at the recent changes
-> for the branch you pushed to on GitHub at https://github.com/HypatiaOrg/HySite/branches
-
-## optional 1: make a pull request on GitHub
-Go to the GitHub repository and make a pull request from the branch you pushed to the main branch.
-https://github.com/HypatiaOrg/HySite/pulls
-
-You can follow the prompts to create the pull request.
-
-It is possible to merge the changes directly from the GitHub interface,
-and then delete the branch after the changes have been merged.
-
-## optional 2: merge the changes into the main branch
-```bash
-git checkout main
-git merge <branch-name>
-```
-And then push the changes to the repository
-```bash
-git push
-```
+These steps are found in the following Wiki Page:
+[Git Best Practices](https://github.com/HypatiaOrg/HySite/wiki/Git-Best-Practices)
 
 # Update 3/4: Publish the data to a public database
 
