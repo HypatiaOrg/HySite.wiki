@@ -1,3 +1,11 @@
-# Team member installation
+# Install
 
 * [Recommended-Software](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software)
+
+# Update
+
+* [Updating HypatiaCatalog.com](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com)
+
+# Git and GitHub
+
+* [Why-Git-and-GitHub?](https://github.com/HypatiaOrg/HySite/wiki/Why-Git-and-GitHub%3F)
