@@ -10,3 +10,4 @@
 
 * [Why-Git-and-GitHub?](https://github.com/HypatiaOrg/HySite/wiki/Why-Git-and-GitHub%3F)
 * [Git Best Practices](https://github.com/HypatiaOrg/HySite/wiki/Git-Best-Practices)
+* [Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub)
