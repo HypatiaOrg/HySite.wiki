@@ -1,10 +1,12 @@
 There is no wrong way to use Python or the HySite rep, but here, you can find the software and applications that the Hypatia Catalog team uses. Use what you like, or see some of our favorite tools below.
 
-Hypatia supports all operating systems (Mac, Windows, and Linux flavors), so you must follow the installation instructions specific to your computer.
+Hypatia supports all major operating systems (Mac, Windows, and Linux flavors), so please follow the installation instructions specific to your computer. 
+> [!TIP] 
+> Windows users have a few additional steps and should begin with our [Windows Software](https://github.com/HypatiaOrg/HySite/wiki/Windows-Software) wiki pages before proceeding here. 
 
 
 # Python
-Python is needed for science users and data pipeline developers. However, you can also use Docker to run Python without installing it on your system. Docker instructions are below.
+Python is essential for scientists and data pipeline developers. However, you can also use Docker to run Python without installing it on your system. Docker instructions are below.
 
 > [!TIP]
 > Most of the HySite instructions will include methods for running commands in Python natively on your machine and the Docker commands to run Python within a container.
@@ -22,7 +24,10 @@ At the end of the installation, you must install the certificates by running the
 
 # Docker
 
-Docker has excellent instruction and documentation. You will install the Docker-Desktop application if you are a Windows or Mac user. If you are Linux-person then you will install it from the command line and use it from the command line. 
+> [!NOTE]
+> Windows users are recommended to start by installing [WSL](https://github.com/HypatiaOrg/HySite/wiki/Windows-Software#wsl)
+
+Docker has excellent instructions and documentation. You will install the Docker-Desktop application if you are a Windows or Mac user. If you are Linux-person then you will install it from the command line and use it from the command line. 
 
 https://docs.docker.com/engine/install/
 
