@@ -95,3 +95,6 @@ wsl --update
 > [!NOTE]
 > WSL installation will require restarting your computer. 
 
+# Additional Steps
+
+Now that you have an excellent Windows developer environment, there are other software recommendations for working on the HySite project. Continue your journey at: [Recommended Software](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software)
