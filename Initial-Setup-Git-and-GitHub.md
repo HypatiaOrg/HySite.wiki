@@ -5,11 +5,11 @@ On a Mac, it is installed and updated with Xcode. Open the App Store, search for
 
 ## On Windows
 
-There are a lot of options to consider with Windows, but it starts with downloading the `.exe` file directly from Git's website. https://git-scm.com/downloads
+The Windows installation interactions are covered in the [Windows Software](https://github.com/HypatiaOrg/HySite/wiki/Windows-Software#git) wiki page under the **Git** section. 
 
 # Create a GitHub User account
 
-Go to github.com and create an account. Use two-factor authentication to keep the account secure. Pick a username that will not be embarissing in 20+ years. 
+Go to github.com and create an account. Use two-factor authentication to keep the account secure. Choose a username that will not be embarrassing in 20 years or more. 
 
 # Create SSH Keys for access to GitHub
 
