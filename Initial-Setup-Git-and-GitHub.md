@@ -175,8 +175,15 @@ Save the file and exit.
 # Clone this repository via SSH.
 
 ```bash
-git clone git@github.com:HypatiaOrg/HySite --recurse-submodules
+git clone git@github.com:HypatiaOrg/HySite.git --recurse-submodules
 ```
+
+> [!Warning]
+> If you already cloned HySite using `https`, then you need to switch to `ssh` for push access.
+> From the HySite directory, run:
+> ```
+> git remote set-url origin git@github.com:HypatiaOrg/HySite.git
+> ```
 
 # Optional: Clone the HyData repository
 
