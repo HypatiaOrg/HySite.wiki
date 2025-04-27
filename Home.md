@@ -3,6 +3,7 @@
 * [Recommended-Software](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software)
 * Windows users start here -> [Windows Software](https://github.com/HypatiaOrg/HySite/wiki/Windows-Software)
 * [Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub)
+* [Python Virtual Environments](https://github.com/HypatiaOrg/HySite/wiki/Python-Virtual-Environments)
 * [Server Access](https://github.com/HypatiaOrg/HySite/wiki/Server-Access)
 
 # Update
