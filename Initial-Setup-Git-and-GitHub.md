@@ -158,9 +158,9 @@ When you finish the step below, use `Control + s` to save and close the Notepad 
 ## config file setup
 
 
-Then add the following and remember to:
+Open the config file (possibly again) and add the following, remembering to:
 
-1. replace *albert.einstien* with your GitHub username.
+1. replace *albert.einstein* with your GitHub username.
 2. replace `~/.ssh/hypatiacat` with the file name for the private key (the one not uploaded to git.ligo.org) with the location of your key file.
 
 ```
