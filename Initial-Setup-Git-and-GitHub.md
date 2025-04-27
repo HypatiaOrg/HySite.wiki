@@ -46,6 +46,7 @@ cd .ssh
 ```
 nano ~/.ssh/config
 ```
+
 ## SSH key creation
 
 > [!TIP]
@@ -67,7 +68,7 @@ You will be prompted to enter a file name. In this documentation, we use `hypati
 
 Next, you will be prompted for a password. You should protect your SSH key with a password, especially if anyone else has access to your computer, such as a shared server.
 
-After entering your password you can see the new key with
+After entering your password, you can see the new key with
 
 ```
 ls
@@ -87,7 +88,7 @@ From here, copy the printed line for the next step.
 
 Go to github.com. log in, and navigate to the settings for your user.
 
-![image](https://github.com/user-attachments/assets/52a034da-8b30-4305-9eff-99cf4f220f32)
+![image](https://github.com/user-attachments/assets/5afcdd2f-d48c-4786-ba14-af9bcadd0e26)
 
 From here you can select "SSH and GPG Keys"
 
