@@ -9,6 +9,10 @@
 * [Updating HypatiaCatalog.com](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com)
 * [Web2py Framework Update](https://github.com/HypatiaOrg/HySite/wiki/Web2py-Framework-Update)
 
+# Running
+
+* Development and deployment options with [.evn File Configuration](https://github.com/HypatiaOrg/HySite/wiki/.evn-file-configuration)
+
 # Git and GitHub
 
 * [Why-Git-and-GitHub?](https://github.com/HypatiaOrg/HySite/wiki/Why-Git-and-GitHub%3F)
