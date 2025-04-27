@@ -175,7 +175,7 @@ Save the file and exit.
 # Clone this repository via SSH.
 
 ```bash
-git clone ssh://github.com/HypatiaOrg/HySite --recurse-submodules
+git clone git@github.com:HypatiaOrg/HySite --recurse-submodules
 ```
 
 # Optional: Clone the HyData repository
@@ -186,7 +186,7 @@ This is necessary for the operation and development of the Hypatia Catalog data 
 
 ```bash
 cd HySite/backend/hypatia
-git clone ssh://github.com/HypatiaOrg/HyData
+git clone git@github.com:HypatiaOrg/HyData.git
 cd ../../
 ```
 
