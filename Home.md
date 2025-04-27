@@ -7,6 +7,7 @@
 # Update
 
 * [Updating HypatiaCatalog.com](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com)
+* [Web2py Framework Update](https://github.com/HypatiaOrg/HySite/wiki/Web2py-Framework-Update)
 
 # Git and GitHub
 
