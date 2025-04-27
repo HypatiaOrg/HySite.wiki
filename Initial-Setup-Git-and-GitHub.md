@@ -81,13 +81,32 @@ We can read the contents of the public key without opening the file. To print th
 cat hypatiacat.pub
 ```
 
-From here, copy the printed line. 
+From here, copy the printed line for the next step.
 
+## SSH key installation on GitHub
+
+Go to github.com. log in, and navigate to the settings for your user.
+
+![image](https://github.com/user-attachments/assets/52a034da-8b30-4305-9eff-99cf4f220f32)
+
+From here you can select "SSH and GPG Keys"
+
+![image](https://github.com/user-attachments/assets/2157e5e6-a73a-42d2-abe0-1ba91e68b587)
+
+Then look for a green button that says "New SSH Key".
+
+In this next screen, we need to add the Title of the Key. In the example, it is "Windows Desktop". In the dropdown menu, we want to make this an "Authentication Key". Now we are ready to paste the SSH public key that we printed to the screen in the previous step. When that is completed, click "Add SSH Key". You are now ready for the next step. 
+
+![image](https://github.com/user-attachments/assets/ba9a31fa-ea70-46c4-ba9c-654a15af1370)
+
+> [!TIP]
+> You can delete SSH Keys at any time from this same menu.
+> This way, you can safely deactivate any SSH key pairs if your private key is ever exposed.  
 
 
 ## Making a new config file
 
-As a final step, you will need to add this SSH key to the file `~/.ssh/config` in your user's home directory. 
+As a final step, you will need to add the path to your SSH private key to the file `~/.ssh/config` in your user's home directory. 
 
 Use an editor like nano or Vim to open the file for editing, or Notepad on Windows. Something that can save the file as plain text.
 
@@ -169,6 +188,25 @@ cd HySite/backend/hypatia
 git clone ssh://github.com/HypatiaOrg/HyData
 cd ../../
 ```
+
+The first time you clone a private repo with your SSH key, you will get a message about adding this Host to the known hosts file. In this case, you will type `yes` and continue.
+
+![image](https://github.com/user-attachments/assets/d921b7e6-e4fb-4ca2-87ea-8777f0224ae5)
+
+If this is a new SSH key on a host you have previously connected to, you will get a message saying that the identity file has changed. If you did not change your SSH key, this could be an attempt to impersonate GitHub and steal your data.
+
+However, if you did change your key, then you will need to go to the known_hosts file and delete the line for GitHub.
+
+```
+nano ~/.ssh/known_hosts
+```
+
+or on Windows
+
+```
+Notepad ~\.ssh\known_hosts
+```
+
 
 
 
