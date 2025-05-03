@@ -21,7 +21,7 @@ All repos (HySite, HyData, web2py, etc.) are updated using the PyCharm Git -> Up
 
 ## From the command line (web2py only)
 ```bash
-git submodule update --init --recursive
+git submodule update --recursive --remote
 ```
 
 > [!NOTE]
