@@ -112,3 +112,11 @@ ssh hysite "docker compose --file /home/ubuntu/HySite/compose.yaml restart"
 ```bash
 exit
 ```
+
+## Clear the Docker files
+
+This will help free up disk space by removing the Docker files and cache data after completing the update process. 
+
+```
+docker system prune --all --force 
+```
