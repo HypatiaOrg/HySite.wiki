@@ -111,18 +111,18 @@ sudo apt-get upgrade -y
 /home/ubuntu/HySite/scripts/update.sh
 ```
 
+### exit the connection
+
+```
+exit
+```
+
 ### Clear the Docker files
 
 This will help free up disk space by removing the Docker files and cache data after completing the update process. 
 
 ```
 docker system prune --all --force 
-```
-
-### exit the connection
-
-```
-exit
 ```
 
 ## (option 2) restart the containers only 
