@@ -2,18 +2,21 @@ You should be in the HySite directory that has the Docker `compose.yaml` file
 
 # Optional: Local Frontend (Web2py) update
 
-Our Main repository, HySite, uses submodules to include the [web2py](https://www.web2py.com/) framework,
-update the submodule with the following command:
+To pull the latest Web2py framework updates from the source repositories, use the our wiki page: [Web2py Framework Update](https://github.com/HypatiaOrg/HySite/wiki/Web2py-Framework-Update)
+
+# Update 1/5: Get for Frontend (Web2py) updates pushed to HySite
+
+Our Main repository, HySite, uses submodules to include the [web2py](https://www.web2py.com/) framework. 
+Update the submodules to what has been committed to the HySite repository with the following command:
+
 ```bash
 git submodule update --recursive
 ```
 
 > [!WARNING]
-> This command is part of the update script that the server runs,
-> so it is best practice also to run this locally before
-> updating the server.
+> This command is part of the update script that the server runs, so it is best practice also to run this locally before updating the server.
 
-# Update 1/4: Run the data upload Python script
+# Update 2/5: Run the data upload Python script
 
 To see all the options for this script,
 add the help flag, for example:
@@ -48,13 +51,13 @@ docker compose up --build
 
 Use `control-c` to stop the server and free up the terminal
 
-# Update 2/4: Commit and push the changes to the repository in GitHub
+# Update 3/5: Commit and push the changes to the repository in GitHub
 Before rebuilding containers on the server, all changes must be pushed to the GitHub Repository and must be on the `main` branch.
 
 These steps are found in the following Wiki Page:
 [Git Best Practices](https://github.com/HypatiaOrg/HySite/wiki/Git-Best-Practices)
 
-# Update 3/4: Publish the data to a public database
+# Update 4/5: Publish the data to a public database
 
 The public is the database used by the live website. 
 It makes a copy of the data in the test database 
@@ -79,7 +82,7 @@ docker compose run --rm django-api python update.py --publish
 python backend/update.py --publish
 ```
 
-# Update 4/4: Finish the Update database
+# Update 5/5: Finish the Update database
 
 ## SSH into the server
 
