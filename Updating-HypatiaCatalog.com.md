@@ -90,7 +90,20 @@ python backend/update.py --publish
 ssh hysite
 ```
 
-The following commands for options 1 and 2 are run on the server. 
+## Update the server's packages
+
+Find out what needs to be updated with:
+
+```
+sudo apt-get update
+```
+
+Install all the available updates (this will update Docker):
+
+```
+sudo apt-get upgrade -y
+```
+
 
 ## rebuild the Docker containers (option 1)
 
