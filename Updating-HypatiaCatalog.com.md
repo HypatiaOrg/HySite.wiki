@@ -83,14 +83,15 @@ python backend/update.py --publish
 ```
 
 # Update 5/5: Finish the Update database
+## (option 1) rebuild the Docker containers 
 
-## SSH into the server
+### SSH into the server
 
 ```bash
 ssh hysite
 ```
 
-## Update the server's packages
+### Update the server's packages
 
 Find out what needs to be updated with:
 
@@ -104,32 +105,29 @@ Install all the available updates (this will update Docker):
 sudo apt-get upgrade -y
 ```
 
+### Run the updates script
 
-## rebuild the Docker containers (option 1)
-
-Have your GitHub username and token ready for the prompts.
 ```bash
 /home/ubuntu/HySite/scripts/update.sh
 ```
 
-## restart the containers only (option 2)
-Consider this option if you have already run the `update.sh` script
-and do not want to rebuild the containers.
-
-```bash
-ssh hysite "docker compose --file /home/ubuntu/HySite/compose.yaml restart"
-```
-
-## exit the connection
-
-```bash
-exit
-```
-
-## Clear the Docker files
+### Clear the Docker files
 
 This will help free up disk space by removing the Docker files and cache data after completing the update process. 
 
 ```
 docker system prune --all --force 
+```
+
+### exit the connection
+
+```
+exit
+```
+
+## (option 2) restart the containers only 
+Consider this option if you have already run the `update.sh` script and do not want to rebuild the containers. This command logs into the Hypdata Catalog server and restarts the Docker containers, which refreshes the API settings and allows you to see changes to the summary data.
+
+```
+ssh hysite "docker compose --file /home/ubuntu/HySite/compose.yaml restart"
 ```
