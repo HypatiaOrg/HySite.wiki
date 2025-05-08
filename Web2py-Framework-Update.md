@@ -1,5 +1,9 @@
-# Initialize the submodules for Web2py
+> [!WARNING]
+> This broke the website in May 2025. See [issue report #32](https://github.com/HypatiaOrg/HySite/issues/32).
+> Don't commit an update to the Web2py framework without rigorous testing. 
 
+
+# Initialize the submodules for Web2py
 
 The HySite repository uses submodules to include the web2py framework,
 and so does [web2py](https://www.web2py.com/) ([github.com/web2py/web2py](https://github.com/web2py/web2py)) itself.
