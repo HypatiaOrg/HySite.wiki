@@ -56,3 +56,20 @@ For example, at the HypatiaCatalog, we like using the latest Python versions for
 <br>
 <br>
 
+# Test Website
+
+Before adding new data or new features to the public HypatiaCatalog website, we have one final step: to view the data in a test website. We have many quality checks throughout the build process, but this is a way to see all the systems working together and see the data as it will appear on hypatiacatalog.com.
+
+As the entire system is deployed in containers, we can make instances of all the containers and run them locally on our computers. In practice, we do this with one difference: we still use the MongoDB database on the live HypataCatalog website. We configure the local API's network connection to point to a staging location where the HypatiaCatalog pipeline will have uploaded new data. This is a separate copy from the publicly visible data, but it is often structurally similar (unless we are testing data-structure changes). Please look at the Figure at the bottom of this section for a visual representation of this configuration.
+
+Using Docker containers and reconfigurable network connections allows us to make any number of configurations, including a full server simulation, multiple APIs, or a local frontend only. However, the test website below is often the default choice for testing most new features and visualizing data upload before making it public. After verification from the test website, we usually rebuild the server containers with any new updates and migrate the staged test data to publicly viewable paths within the database. 
+
+![image](https://github.com/user-attachments/assets/24ced9f7-d034-4437-8473-1f658e9b5e86)
+
+---
+---
+<br>
+<br>
+<br>
+
+
