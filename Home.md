@@ -24,3 +24,4 @@
 
 # Architecture and Design
 * [Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design)
+* [Directory and File Structure](https://github.com/HypatiaOrg/HySite/wiki/Directory-and-File-Structure)
