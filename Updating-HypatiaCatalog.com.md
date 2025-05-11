@@ -1,4 +1,8 @@
-You should be in the HySite directory that has the Docker `compose.yaml` file
+> [!Note] 
+> To run the command on this page, navigate to [HySite](https://github.com/HypatiaOrg/HySite) directory that has the Docker `compose.yaml` file
+
+> [!TIP]
+> For a visual representation and more discussion of the HypatiaCalalogs Website's design, see the [Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design) wiki page.
 
 # Optional: Local Frontend (Web2py) update
 
@@ -17,6 +21,9 @@ git submodule update --recursive
 > This command is part of the update script that the server runs, so it is best practice also to run this locally before updating the server.
 
 # Update 2/5: Run the data upload Python script
+
+> [!TIP]
+> For a visual representation and more information about the data upload script, see the [Data Pipeline section of the Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design#data-pipeline) wiki page. 
 
 To see all the options for this script,
 add the help flag, for example:
@@ -39,6 +46,10 @@ python backend/update.py
 ```
 
 ## View the test version of the website on your local computer
+
+> [!TIP]
+> For a visual representation of the test website and more discussion on the configuration of the test website, see the [Test Website section of the Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design#test-website) wiki page. 
+
 ```bash
 docker compose pull
 ```
@@ -49,7 +60,7 @@ and then
 docker compose up --build
 ```
 
-Use `control-c` to stop the server and free up the terminal
+Use `control-c` to stop the server and free up the terminal.
 
 # Update 3/5: Commit and push the changes to the repository in GitHub
 Before rebuilding containers on the server, all changes must be pushed to the GitHub Repository and must be on the `main` branch.
