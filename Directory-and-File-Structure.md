@@ -65,6 +65,44 @@ The [frontend-web2py](https://github.com/HypatiaOrg/HySite/tree/main/frontend-we
 
 <img width="240" alt="image" src="https://github.com/user-attachments/assets/ee679fba-714f-4369-a0aa-3b0de95a343a" />
 
+## Development and Debugging
+
+The Dockerfile's last steps are adding the files to create the HypatiaCatalog Website, so if you only change these files and call `docker compose up --build`, all the other steps will be cached, and the build will happen rapidly. For debugging, you can all add `from warnings import warn` and then use the `warn("Your custom warning message here")` function to add a test to the Docker logs for debugging.
+
+If you find yourself making enough changes, you should have the files automatically get updated in the running container. This is done by uncommenting the line `# - "./Web2Hy/app:/home/python_kid/web2py_app/applications/hypatia:rw"` in the [compose.yaml](https://github.com/HypatiaOrg/HySite/blob/0c1c006eb6b60e31f8037157fc2322e98e015839/compose.yaml#L37C13-L37C83). This creates a volume with the local file system where you are making changes that will be used each time you refresh the webpage or system you are working on.
+
+### Running Web2py on Your Local System's Python
+
+If things are confusing and you need more debugging help, it is possible to run web2py natively in your system's Python and see the issue tickets that the Python exceptions generate. Starting from the `HySite/frontend-web2py` directory, use the following to copy files to the required paths:
+
+```
+pip install -r requirements.txt
+cp -R ./app ./web2py/applications/hypatia
+cp ./configs/* ./web2py/.
+```
+
+And then run web2py's development server with:
+
+```
+python web2py/web2py.py
+```
+
+A window will pop up, and you must create an admin password or get locked out of the ticket system. This starts a debug session you can see in your browser at http://127.0.0.1:8000/
+
+Remove files when you are done debugging with:
+
+```
+rm -rf ./web2py/applications/hypatia ./web2py/routes.py ./web2py/logging.conf web2py.log
+```
+
+Look for any extra files that we don't want to interfere with web2py's version control:
+
+```
+cd web2py
+git status
+```
+
+And delete (`rm`) any files you find not part of Web2py's repository. 
 
 # backend - API and Pipeline Python container
 
