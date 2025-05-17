@@ -6,11 +6,53 @@ We find this tool *very* helpful, and other astronomers might also find it usefu
 
 # Recommended software
 
-This guide uses Docker to deploy our MongoDB database and Python environment. Still, this process will also work if you manage and install MongoDB and Python locally on your computer.
+This guide uses Docker to deploy our MongoDB database and Python environment. Still, this process will also work if you manage and install MongoDB and Python locally on your computer. Our install guides are linked below.
 
-* [Docker](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#docker) continer management software
+
+* [Docker](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#docker) continer management software.
 * [MongoDB Compass](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#mongodb-compass) is an optional graphical user interface for viewing and querying MongoDB data.
+* HySite is the HypataCatalog's public code repository. 
+    * Option 1: Clone using [Git](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub#install-git)
+    ```
+    git clone https://github.com/HypatiaOrg/HySite.git
+    ```
+    * Option 2: Download from the GitHub website https://github.com/HypatiaOrg/HySite using the code button to select a zip file download.
+    <img width="918" alt="image" src="https://github.com/user-attachments/assets/6b835f5c-125e-4990-8a4c-3c1efa66c12d" />
+    
+    * Option 3: For a comprehensive guide on the developer setup of the HySite repository, refer to our wiki page [Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub).
 
-# .env file confguration
+
+# Optional `.env` file configuration for passwords
+
+We use a non-versioned plain text file named `.env` to configure HySite containers and hold secrets. Since this file is not versioned, you must create it and add the variables in the example below, but change the values to create your username and passwords. 
+
+> [!Note]
+> If you do not create this file, the defaults below are used. 
+
+```
+MONGO_USERNAME=admin
+MONGO_PASSWORD=super-not-secure
+JUPYTER_TOKEN=docker
+```
+
+> [!Note]
+> The first time you start the MongoDB container is when the username and password are set. For more information, see the section [persistent storage for MongoDB database](https://github.com/HypatiaOrg/HySite/wiki/Directory-and-File-Structure#mongo---persistent-storage-for-mongodb-database) section of the Directory and File Structure wiki page. 
+
+# Start the Containers
+
+With Docker installed and [started](https://github.com/HypatiaOrg/HySite/wiki/Docker#check-that-the-docker-daemon-is-running), use a terminal program and change directory to be in the HySite folder. From here you can use the folling Docker command to start the MongoDB and iPython containers:
+
+
+```
+docker compose up --build ipython mongo-db
+```
+
+Use `control-C` to stop the containers.
+
+> [!TIP]
+> More Docker commands and tips for deleting container files are found on our [Docker](https://github.com/HypatiaOrg/HySite/wiki/Docker) Wiki page.
+
+
+
 
 
