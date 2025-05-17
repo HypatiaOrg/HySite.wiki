@@ -44,13 +44,31 @@ With Docker installed and [started](https://github.com/HypatiaOrg/HySite/wiki/Do
 
 
 ```
-docker compose up --build ipython mongo-db
+docker compose up --build mongo-db ipython
 ```
 
 Use `control-C` to stop the containers.
 
+Alternatively, if you set up your own Python environment and installed the HySite [requirements](https://github.com/HypatiaOrg/HySite/blob/main/backend/requirements.txt), you can start only the MongoDB container with:
+
+```
+docker compose up --build mongo-db
+```
+
 > [!TIP]
 > More Docker commands and tips for deleting container files are found on our [Docker](https://github.com/HypatiaOrg/HySite/wiki/Docker) Wiki page.
+
+# Navigate to the Example Notebook
+
+The Example noteboot can be found at (paste this into your favorite browser):
+
+```
+http://127.0.0.1:8888/notebooks/examples/db/stars/star_names.ipynb
+```
+
+You will be prompted to enter a `password or token` the first time you do this. This is either the default (`docker`) or what you configured in .env (see the section [.env file configuration for passwords](https://github.com/HypatiaOrg/HySite/wiki/Star-Name-Database-Walkthrough#optional-env-file-configuration-for-passwords) above) for the variable `JUPYTER_TOKEN`. 
+
+<img width="607" alt="image" src="https://github.com/user-attachments/assets/9ab1d5fc-d57c-461e-9d9c-ee3ff3026140" />
 
 
 
