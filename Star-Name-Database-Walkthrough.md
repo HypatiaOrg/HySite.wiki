@@ -60,7 +60,7 @@ docker compose up --build mongo-db
 
 # Navigate to the Example Notebook
 
-The Example noteboot can be found at (paste this into your favorite browser):
+The example Jupyter notebook can be found at (paste this into your favorite browser):
 
 ```
 http://127.0.0.1:8888/notebooks/examples/db/stars/star_names.ipynb
@@ -69,6 +69,9 @@ http://127.0.0.1:8888/notebooks/examples/db/stars/star_names.ipynb
 You will be prompted to enter a `password or token` the first time you do this. This is either the default (`docker`) or what you configured in .env (see the section [.env file configuration for passwords](https://github.com/HypatiaOrg/HySite/wiki/Star-Name-Database-Walkthrough#optional-env-file-configuration-for-passwords) above) for the variable `JUPYTER_TOKEN`. 
 
 <img width="607" alt="image" src="https://github.com/user-attachments/assets/9ab1d5fc-d57c-461e-9d9c-ee3ff3026140" />
+
+> [!NOTE]
+> You can see the [star_names.ipynb](https://github.com/HypatiaOrg/HySite/blob/main/backend/examples/db/stars/star_names.ipynb) notebook on GitHub in read only modes.
 
 
 
