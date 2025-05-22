@@ -1,16 +1,18 @@
-# The HypatiaCatalog Star Names Database
+# The Hypatia Catalog Star Names Database
 
-One of the problems that we needed to solve to create the HypatiaCatalog was how to associate data across different sources that used various names to refer to the same stars. We called this *the star name problem*. We got our best results when we stopped trying to solve the problem ourselves and instead leveraged the work by [SIMBAD](https://simbad.cds.unistra.fr/simbad/), a pillar of the astronomy database community. When we get star name information from SIMBAD, we save it locally in our database. The next time we run the HypatiaCatalog pipeline, we can use our database to make name associations for star names our pipeline has already encountered. This way, we only query SIMBAD when encountering new star names from additional data. This keeps us from spamming SIMBAD and dramatically increases the speed of name associations without our pipeline. At the time of writing, we have 46,055 star name records in the HypatiaCatalog star names database.
+One of the problems that needed to be solved to create the Hypatia Catalog was how to associate data across different sources that used a variety of names to refer to the same stars. We called this *the star name problem*. We got our best results when we stopped trying to solve the problem ourselves and instead leveraged the work already done by [SIMBAD](https://simbad.cds.unistra.fr/simbad/). It is a pillar of the astronomy database community and a key resource that compiles most star names.
 
-We find this tool *very* helpful, and other astronomers might also find it useful. This guide aims to help other astronomers create their own star names database and leverage the public HypiataCatalog code we use to take any star name and return the default SIMBAD name for a given star. This simplifies the process of cross-matching stars across multiple datasets and can help astronomers avoid potential target list duplicates where the same star is listed twice under different names.
+The first time we run the Hypatia Catalog pipeline, we get the star name information from SIMBAD and we save it locally in our database. The next time we run the pipeline, we can use our database to make name associations for star names the pipeline has already encountered. This way, we only query SIMBAD when encountering new star names from new data (such as newly discovered exoplanet host stars). This keeps us from spamming SIMBAD while also dramatically increasing the speed of name associations without our pipeline. At the time of writing, we have 46,055 star name records in the Hypatia Catalog star names database.
 
-# Recommended software
+Overall, we find this tool *very* helpful and other astronomers or scientists might also find it useful! This guide aims to help others create their own star names database and leverage the public Hypatia Catalog code we use to take any star name and return the default SIMBAD name for a given star. This simplifies the process of cross-matching stars across multiple datasets and can help people avoid potential target list duplicates where the same star is listed twice under different names.
 
-This guide uses Docker to deploy our MongoDB database and Python environment. Still, this process will also work if you manage and install MongoDB and Python locally on your computer. Our install guides are linked below.
+# Recommended Software
+
+This guide uses Docker to deploy a MongoDB database and Python environment. However, this process will also work if you manage and install MongoDB and Python locally on your computer. Our install guides are linked below.
 
 
-* [Docker](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#docker) continer management software.
-* [MongoDB Compass](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#mongodb-compass) is an optional graphical user interface for viewing and querying MongoDB data.
+* [Docker](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#docker): container management software.
+* [MongoDB Compass](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#mongodb-compass): an optional graphical user interface for viewing and querying MongoDB data.
 * HySite is the HypataCatalog's public code repository. 
     * Option 1: Clone using [Git](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub#install-git)
     ```
@@ -22,7 +24,7 @@ This guide uses Docker to deploy our MongoDB database and Python environment. St
     * Option 3: For a comprehensive guide on the developer setup of the HySite repository, refer to our wiki page [Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub).
 
 
-# Optional `.env` file configuration for passwords
+# Optional `.env` File Configuration for Passwords
 
 We use a non-versioned plain text file named `.env` to configure HySite containers and hold secrets. Since this file is not versioned, you must create it and add the variables in the example below, but change the values to create your username and passwords. 
 
