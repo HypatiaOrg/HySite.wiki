@@ -18,15 +18,16 @@ This guide uses Docker to deploy a MongoDB database and Python environment. Howe
     ```
     git clone https://github.com/HypatiaOrg/HySite.git
     ```
-    * Option 2: Download from the GitHub website https://github.com/HypatiaOrg/HySite using the code button to select a zip file download.
-    <img width="918" alt="image" src="https://github.com/user-attachments/assets/6b835f5c-125e-4990-8a4c-3c1efa66c12d" />
-    
-    * Option 3: For a comprehensive guide on the developer setup of the HySite repository, refer to our wiki page [Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub).
+    * Option 2: Download from the GitHub website https://github.com/HypatiaOrg/HySite using the code button to select a zip file download.<br />
+    <br /><img width="918" alt="image" src="https://github.com/user-attachments/assets/6b835f5c-125e-4990-8a4c-3c1efa66c12d" />
+  
+   
+    <br />*Option 3: For a comprehensive guide on the developer setup of the HySite repository, refer to our wiki page [Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub).
 
 
 # Optional `.env` File Configuration for Passwords
 
-We use a non-versioned plain text file named `.env` to configure HySite containers and hold secrets. Since this file is not versioned, you must create it and add the variables in the example below, but change the values to create your username and passwords. 
+To configure HySite containers and hold secrets, we use a non-versioned plain text file named `.env`. Since this file is not versioned, you must create it and add the variables in the example below, but change the values to create your username and passwords. 
 
 > [!Note]
 > If you do not create this file, the defaults below are used. 
@@ -42,7 +43,7 @@ JUPYTER_TOKEN=docker
 
 # Start the Containers
 
-With Docker installed and [started](https://github.com/HypatiaOrg/HySite/wiki/Docker#check-that-the-docker-daemon-is-running), use a terminal program and change directory to be in the HySite folder. From here you can use the folling Docker command to start the MongoDB and iPython containers:
+With Docker installed and [started](https://github.com/HypatiaOrg/HySite/wiki/Docker#check-that-the-docker-daemon-is-running), use a terminal program and change directory to the HySite folder. From here you can use the following Docker command to start the MongoDB and iPython containers:
 
 
 ```
@@ -73,7 +74,7 @@ You will be prompted to enter a `password or token` the first time you do this. 
 <img width="607" alt="image" src="https://github.com/user-attachments/assets/9ab1d5fc-d57c-461e-9d9c-ee3ff3026140" />
 
 > [!NOTE]
-> You can see the [star_names.ipynb](https://github.com/HypatiaOrg/HySite/blob/main/backend/examples/db/stars/star_names.ipynb) notebook on GitHub in read only modes.
+> You can see the [star_names.ipynb](https://github.com/HypatiaOrg/HySite/blob/main/backend/examples/db/stars/star_names.ipynb) notebook on GitHub in read-only mode.
 
 
 
