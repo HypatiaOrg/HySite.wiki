@@ -1,11 +1,23 @@
-When adding in a new dataset, the datafile itself goes under `abundance_data/new_data/` while the information about the new data is under `reference_data/new_catalogs_file.csv`. 
+When adding in a new dataset, the datafile itself goes under `abundance_data/new_data/` while the information about the new data is under `reference_data/new_catalogs_file.csv`.
 
-There are a number of flags when adding in a new dataset: `verbose`, `reset_catalogs`, `add_norm`, `uniquify`, `do_exo`, `test_catalog`, and `insert_new`:
-`verbose`: View information about the file as its getting processed. There will be similar messages as when the full database is run. Good to leave on.
-`reset_catalogs`: When all of the catalogs need to be reprocessed due to a major system change. Rarely used.
-`add_norm`: Add a new solar normalization, which only needs to be run one time, multiple times overwrites the previous entry. Used frequently.
-`uniquify`: Separates the files into multiple version when one star is measured multiple times. Good to leave on.
-`do_exo`: Process the NEA host stars. Usually off.
-`test_catalog`: Go through the entire process of adding in a file without adding the data into the main repository, so the numbers can be verified. Used frequently.
+There are a number of flags when adding in a new dataset: <br />
+`verbose`: View information about the file as its getting processed. There will be similar messages as when the full database is run. Good to leave on.<br />
+`reset_catalogs`: When all of the catalogs need to be reprocessed due to a major system change. Rarely used.<br />
+`add_norm`: Add a new solar normalization, which only needs to be run one time, multiple times overwrites the previous entry. Used frequently.<br />
+`uniquify`: Separates the files into multiple version when one star is measured multiple times. Good to leave on.<br />
+`do_exo`: Process the NEA host stars. Usually off.<br />
+`test_catalog`: Go through the entire process of adding in a file without adding the data into the main repository, so the numbers can be verified. Used frequently.<br />
 `insert_new`: Insert the new catalog. Cannot be `True` at the same time as `test_catalog`.
+
+## Standard Process for New Datasets
+* Copy file to `new_data/`. 
+* Update information in `new_catalogs_file.csv`. Example: `nameXX,Name et al. (20XX),normYY`.
+* Give the datafile a last check for ionization states, NLTEs, header notation, etc.
+* Check `New Catalog Information` GoogleSheet for solar normalization. Format it for `add_norm`.
+* Run with `test_catalog` and `add_norm` (if applicable) set to `True`. Verify abundance information.
+* Run again with `test_catalog` and `add_norm` to `False` and `insert_new` to `True`.
+* When the dataset is run correctly, the verbose information will make that clear. Type "true", "yes", 'y' to continue.
+![Screenshot 2025-05-26 at 4 15 38 PM](https://github.com/user-attachments/assets/0cd5b3f6-19df-4400-b3e3-b1e7cb9f5137)
+* The final information will indicate the filename update and the total number of stars imported.
+![Screenshot 2025-05-26 at 4 16 39 PM](https://github.com/user-attachments/assets/3dbf37f7-f46b-4013-98bb-6e65d0d8ca51)
 
