@@ -3,7 +3,7 @@ When adding in a new dataset, the datafile itself goes under `abundance_data/new
 There are a number of flags when adding in a new dataset: <br />
 `verbose`: View information about the file as its getting processed. There will be similar messages as when the full database is run. Good to leave on.<br />
 `reset_catalogs`: When all of the catalogs need to be reprocessed due to a major system change. Rarely used.<br />
-`add_norm`: Add a new solar normalization, which only needs to be run one time, multiple times overwrites the previous entry. Used frequently.<br />
+`add_norm`: Add a new solar normalization, which only needs to be run one time, multiple times overwrites the previous entry. With the current set up, you cannot add in a new normalization and insert the dataset at the same time. Used frequently.<br />
 `uniquify`: Separates the files into multiple version when one star is measured multiple times. Good to leave on.<br />
 `do_exo`: Process the NEA host stars. Usually off.<br />
 `test_catalog`: Go through the entire process of adding in a file without adding the data into the main repository, so the numbers can be verified. Used frequently.<br />
@@ -14,7 +14,7 @@ There are a number of flags when adding in a new dataset: <br />
 * Update information in `new_catalogs_file.csv`. Example: `nameXX,Name et al. (20XX),normYY`.
 * Give the datafile a last check for ionization states, NLTEs, header notation, etc.
 * Check `New Catalog Information` GoogleSheet for solar normalization. Format it for `add_norm`.
-* Run with `test_catalog` and `add_norm` (if applicable) set to `True`. Verify abundance information.
+* Run with `test_catalog` and `add_norm` (if applicable) set to `True`. Verify abundance information. 
 * Run again with `test_catalog` and `add_norm` to `False` and `insert_new` to `True`.
 * When the dataset is run correctly, the verbose information will make that clear. Type "true", "yes", 'y' to continue.
 ![Screenshot 2025-05-26 at 4 15 38 PM](https://github.com/user-attachments/assets/0cd5b3f6-19df-4400-b3e3-b1e7cb9f5137)
