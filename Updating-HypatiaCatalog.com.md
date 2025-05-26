@@ -61,7 +61,7 @@ and then
 ```bash
 docker compose up --build
 ```
-To view the website in the browser, type in `localhost`. Use `control-c` to stop the server and free up the terminal.
+Since the whole thing needs to be built, which includes a variety of packages, it will take some time for it to build. To view the website in the browser, type in `localhost`. Use `control-c` to stop the server and free up the terminal.
 
 # Update 3/5: Commit and push the changes to the repository in GitHub
 Before rebuilding containers on the server, all changes must be pushed to the GitHub Repository and must be on the `main` branch.
