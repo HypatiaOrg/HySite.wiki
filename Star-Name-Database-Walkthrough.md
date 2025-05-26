@@ -76,7 +76,11 @@ You will be prompted to enter a `password or token` the first time you do this. 
 > [!NOTE]
 > You can see the [star_names.ipynb](https://github.com/HypatiaOrg/HySite/blob/main/backend/examples/db/stars/star_names.ipynb) notebook on GitHub in read-only mode.
 
+# MongoDB Compass database GUI
 
+A graphical user interface (GUI) for a database can be an excellent tool for testing new commands, queries, or searches before implementing them in our Python-Django API. Setup for the MongoDB Compass GUI is discussed in the section [MongoDB Compass](https://github.com/HypatiaOrg/HySite/wiki/Recommended-Software#mongodb-compass) in our Recommended Software wiki page.
+
+Before navigating to that page, you must understand a few configuration settings. These configurations can be set in the [`.evn`](https://github.com/HypatiaOrg/HySite/wiki/.evn-file-configuration) file. In this walk-through, we are setting up a MongoDB database in a container accessible on your computer as `localhost` on port `27017`, which is often written as `localhost:27017` for a connection string. 
 
 
 
