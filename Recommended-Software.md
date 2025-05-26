@@ -65,7 +65,128 @@ You may notice that this Wiki page is on GitHub. GitHub is a web-based service t
 
 # MongoDB Compass
 
-The HypatiaCatalog Database-software is [MongoDB](https://www.mongodb.com/). We interact with this database many through Python functions with the package [pymongo](https://pymongo.readthedocs.io/en/stable/). However, Sometimes, using other tools to visualize data is helpful, and we use the free GUI software [MongoDb Compass](https://www.mongodb.com/try/download/compass).
+The HypatiaCatalog Database-software is [MongoDB](https://www.mongodb.com/). We interact with this database many through Python functions with the package [pymongo](https://pymongo.readthedocs.io/en/stable/). However, sometimes, using other tools to visualize data is helpful, and we use the free GUI software. 
+
+## Installation
+
+See the official instructions and download link at 
+[MongoDb Compass](https://www.mongodb.com/try/download/compass).
+
+## Connecting to a MongoDB instance
+
+### The connection string components
+
+There are four components to a MongoDB connection string 
+1. `MONGO_USERNAME`
+2. `MONGO_PASSWORD`
+3. `MONGO_HOST`
+4. `MONGO_PORT`
+
+In Python, we can write the connection string as a formatted string:
+```
+f'mongodb://{MONGO_USERNAME}:{MONGO_PASSWORD)@{MONGO_HOST}:{MONGO_PORT}'
+```
+
+> [!NOTE]
+> For passwords with non-URL-safe characters (`; / ? : @ = & < > # % { } | \ ^ ~ [ ]`), we want to encode them to be used in a URL, so you may notice your connection string has encoded your passwords to using only URL safe charters.  
+
+For Hypatia Catalog development, you are likely connecting to a local MongoDB instance on your computer at `localhost` or to our production database at `hypatiacatalog.com`; these are the MongoDB host domain names. By default, MongoDB connections are on port `27017`. For information on the username and password, see your database administrator or use the values in the [`.evn`](https://github.com/HypatiaOrg/HySite/wiki/.evn-file-configuration) file for `MONGO_USERNAME` and `MONGO_PASSWORD`.  
+
+> [!NOTE]
+> If you did not set `MONGO_USERNAME` and `MONGO_PASSWORD` in the `.evn` file for your `localhost` MongoDB instance, the defaults were used as shown below. 
+> ```
+> MONGO_USERNAME=admin
+> MONGO_PASSWORD=super-not-secure
+> ```
+
+### Production database connection string
+
+Hypatia Catalog administrators provide this; you will be given an `.evn` file with your users' unique credentials.
+
+### Local databases on your computer
+
+On your computer, you choose the username and password, so a typical connection string is formatted in Python as:
+
+```
+f'mongodb://{MONGO_USERNAME}:{MONGO_PASSWORD}@localhost:27017'
+```
+
+Or if using the default, it is simply:
+
+```
+'mongodb://admin:super-not-secure@localhost:27017'
+```
+
+
+## Adding a MongoDB Compass connection.
+
+Open the MongoDB Compass application and in the left pane for `CONNECTION`, click the plus `+` icon to *Add a new connection* as seen in the screenshot below.
+
+![image](https://github.com/user-attachments/assets/212c3f40-fc77-4029-b3e6-effc925f58f6)
+
+---
+<br>
+<br>
+
+Then paste in your connection string as shown in the screenshot below, and press the `Save and Connect` button.
+
+<img width="952" alt="image" src="https://github.com/user-attachments/assets/e8c66e65-abc4-4493-ad99-d5152d5a5051" />
+
+<br>
+
+> [!TIP]
+> If you get the following error, it can mean that the Docker container is not currently running. Try to
+> 1. Start Docker, or Docker Desktop
+> 2. Start the MongoDB container with `docker compose up --build mongo-db` in the `HySite` directory. 
+> <img width="453" alt="image" src="https://github.com/user-attachments/assets/49331ba3-0d13-453f-a8c9-9d084c737945" />
+
+---
+<br>
+<br>
+
+## Reconnecting to an Existing Database
+
+Saved connections are visible in the left connection plane, hover over the desired connection's name, and a `connect` button will appear; press it to start that connection.
+
+<img width="304" alt="image" src="https://github.com/user-attachments/assets/f1bb85cc-ad35-4634-b20c-a19b2210106f" />
+
+---
+<br>
+<br>
+
+## Finding Star Data
+
+In this example, we will navigate to the `stars` *collection* in the `metadata` *database*. First, start by expanding the `metadata` database by clicking on the arrow to the left of the database name, as shown below. 
+
+<img width="303" alt="image" src="https://github.com/user-attachments/assets/57f56aa0-c621-4d68-a7ca-57d13061ffb1" />
+
+---
+<br>
+<br>
+
+Then click on the `stars` *collection* and notice that a number of *documents* in this collection are now visible. 
+<img width="1426" alt="image" src="https://github.com/user-attachments/assets/c55223a4-f3e0-4b37-b471-10d8fb688ff1" />
+
+---
+<br>
+<br>
+
+## The Find tool
+
+MongoDB Compass allows us to query the documents in a collection using the Find tool. A primer on this tool is found at https://www.mongodb.com/docs/compass/current/query/filter/
+
+For example, we can find and return all documents with the `params` attribute (indicating stellar parameters from SIMBAD are available) using.
+
+```
+{params: {$exists: 1}}
+```
+As shown in the image below.
+
+<img width="1022" alt="image" src="https://github.com/user-attachments/assets/2383ce69-cf38-4d20-a3ee-d91620e3cdb1" />
+
+---
+<br>
+<br>
 
 
 
