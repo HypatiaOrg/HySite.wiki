@@ -16,11 +16,18 @@ Update the submodules to what has been committed to the HySite repository with t
 ```bash
 git submodule update --recursive
 ```
+Note: Docker will need to be open to run this command.
 
 > [!WARNING]
 > This command is part of the update script that the server runs, so it is best practice also to run this locally before updating the server.
 
-# Update 2/5: Run the data upload Python script
+# Update 2/5: Run the data update Python script
+
+Run the update script:
+```bash
+python backend/update.py
+```
+While it is possible to run this in the Python Console in PyCharm, the `argparse` statements at the end won't register. So it's better to run this within the PyCharm terminal.
 
 > [!TIP]
 > For a visual representation and more information about the data upload script, see the [Data Pipeline section of the Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design#data-pipeline) wiki page. 
