@@ -93,6 +93,7 @@ docker compose run --rm django-api python update.py --publish
 ```bash
 python backend/update.py --publish
 ```
+This will take the files that were generated under `test/` and move them to the folders for the website.
 
 # Update 5/5: Finish the Update database
 ## (option 1) rebuild the Docker containers 
