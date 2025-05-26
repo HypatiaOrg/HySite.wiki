@@ -15,6 +15,7 @@
 
 * Development and deployment options with [.evn File Configuration](https://github.com/HypatiaOrg/HySite/wiki/.evn-file-configuration)
 * Some basic commands for [Docker](https://github.com/HypatiaOrg/HySite/wiki/Docker)
+* Make your own local Star name cross-matching database with [Star Name Database Walkthrough](https://github.com/HypatiaOrg/HySite/wiki/Star-Name-Database-Walkthrough)
 
 # Git and GitHub
 
