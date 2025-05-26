@@ -21,7 +21,7 @@ Note: Docker will need to be open to run this command.
 > [!WARNING]
 > This command is part of the update script that the server runs, so it is best practice also to run this locally before updating the server.
 
-# Update 2/5: Run the data update Python script
+# Update 2/5: Run the data upload Python script
 
 Run the update script:
 ```bash
@@ -38,8 +38,7 @@ add the help flag, for example:
 python backend/update.py --help
 ```
 
-Note that the `--no-refresh-exo` flag is used to prevent the script from downloading 
-The exoplanet data from the NASA exoplanet archive.
+Note that the `--no-refresh-exo` flag is used to prevent the script from downloading the exoplanet data from the NASA Exoplanet Archive (NEA).
 Instead, a cached copy of the data is used.
 
 ## Docker environment (option 1)
@@ -66,8 +65,7 @@ and then
 ```bash
 docker compose up --build
 ```
-
-Use `control-c` to stop the server and free up the terminal.
+To view the website in the browser, type in `localhost`. Use `control-c` to stop the server and free up the terminal.
 
 # Update 3/5: Commit and push the changes to the repository in GitHub
 Before rebuilding containers on the server, all changes must be pushed to the GitHub Repository and must be on the `main` branch.
