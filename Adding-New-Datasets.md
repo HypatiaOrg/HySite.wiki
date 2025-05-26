@@ -20,5 +20,5 @@ There are a number of flags when adding in a new dataset: <br />
 ![Screenshot 2025-05-26 at 4 15 38 PM](https://github.com/user-attachments/assets/0cd5b3f6-19df-4400-b3e3-b1e7cb9f5137)
 * The final information will indicate the filename update and the total number of stars imported.
 ![Screenshot 2025-05-26 at 4 16 39 PM](https://github.com/user-attachments/assets/3dbf37f7-f46b-4013-98bb-6e65d0d8ca51)
-Once the data is successfully imported into the repository, the original file will be moved into `abundance_data` and a copy will have information added into the header then appended with `_raw_date`. The `new_catalogs_file.csv` file will be deleted except for the header and the `new_data` directory will empty.
+Once the data is successfully imported into the repository, the original file will be moved into `abundance_data`. A copy will be created that  has information added into the header, a `simbad_id` column added with the SIMBAD default name, the original star name column will be renamed to `original_name`, and the file will be appended with `_raw_date`. The `new_catalogs_file.csv` file will be deleted except for the header and the `new_data` directory will empty.
 
