@@ -93,7 +93,11 @@ docker compose run --rm django-api python update.py --publish
 ```bash
 python backend/update.py --publish
 ```
-This will take the files that were generated under `test/` and move them to the folders for the website.
+This will take the files that were generated under `test/` and move them to the folders for the website. The progress of the database update can be viewed using the MongoDB Compass, specifically looking at the number of stars. 
+
+> [!WARNING]
+> This command will make it such that anyone using Hypatia during this update will get a smaller number of stars that will change over time as the database is rebuilding.
+
 
 # Update 5/5: Finish the Update database
 ## (option 1) rebuild the Docker containers 
