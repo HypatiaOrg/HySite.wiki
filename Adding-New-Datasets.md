@@ -14,7 +14,7 @@ There are a number of flags when adding in a new dataset: <br />
 * Update information in `new_catalogs_file.csv`. Example: `nameXX,Name et al. (20XX),normYY`.
 * Give the datafile a last check for ionization states, NLTEs, header notation, etc.
 * Check `New Catalog Information` GoogleSheet for solar normalization. Format it for `add_norm`.
-* Run with `test_catalog` and `add_norm` (if applicable) set to `True`. Verify abundance information. 
+* Run with `test_catalog` and `add_norm` (if applicable) set to `True`. Verify abundance information. **Note:** If you run `uniquify` while testing and there are duplicates, the date will keep getting appended to the file name. This change occurs in `new_catalogs_file` to homogenize the imported data, so go there to remove extra dates.
 * Run again with `test_catalog` and `add_norm` to `False` and `insert_new` to `True`.
 * When the dataset is run correctly, the verbose information will make that clear. Type "true", "yes", 'y' to continue.
 ![Screenshot 2025-05-26 at 4 15 38 PM](https://github.com/user-attachments/assets/0cd5b3f6-19df-4400-b3e3-b1e7cb9f5137)
