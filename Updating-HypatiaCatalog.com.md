@@ -23,7 +23,7 @@ Note: Docker will need to be open to run this command.
 
 # Update 2/5: Run the data upload Python script
 
-While it is possible to run this in the Python Console in PyCharm, the `argparse` statements at the end won't register. So it's better to run `update.py` within the PyCharm terminal.
+While it is possible to run this in the Python Console in PyCharm, the `argparse` statements at the end won't register. So it's better to run `python update.py` within the PyCharm terminal.
 
 > [!TIP]
 > For a visual representation and more information about the data upload script, see the [Data Pipeline section of the Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design#data-pipeline) wiki page. 
