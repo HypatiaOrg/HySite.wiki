@@ -4,9 +4,19 @@
 > [!TIP]
 > For a visual representation and more discussion of the HypatiaCalalogs Website's design, see the [Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design) wiki page.
 
+## Updating Only Website Text (not data)
+
+To update the text on the website via the html files, first initialize Docker and then run:
+```bash
+docker compose up --build
+```
+ 
+The updated text can be viewed on the browser via `localhost`, where changes will require rebuilding the Docker container (which will be faster after the initial build). Once completed, skip to [this step](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com#update-55-finish-the-update-database).
+
 # Optional: Local Frontend (Web2py) update
 
 To pull the latest Web2py framework updates from the source repositories, use the our wiki page: [Web2py Framework Update](https://github.com/HypatiaOrg/HySite/wiki/Web2py-Framework-Update)
+
 
 # Update 1/5: Get for Frontend (Web2py) updates pushed to HySite
 
