@@ -11,7 +11,7 @@ To update the text on the website via the html files, first initialize Docker an
 docker compose up --build
 ```
  
-The updated text can be viewed on the browser via `localhost`, where changes will require rebuilding the Docker container (which will be faster after the initial build). Once completed, skip to [this step](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com#update-55-finish-the-update-database).
+The updated text can be viewed on the browser via `localhost`, where changes will require rebuilding the Docker container (which will be faster after the initial build). Once completed, commit changes and then skip to [this step](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com#update-55-finish-the-update-database).
 
 # Optional: Local Frontend (Web2py) update
 
