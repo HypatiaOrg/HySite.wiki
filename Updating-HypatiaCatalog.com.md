@@ -131,11 +131,16 @@ Install all the available updates (this will update Docker):
 sudo apt-get upgrade -y
 ```
 
-### Run the updates script
+### Run the update job
 
 ```bash
 /home/ubuntu/HySite/scripts/update.sh
 ```
+
+Since October 2026 this starts the weekly update job and follows its log: newest versions, tested on
+the sample database, then deployed, with a rollback if the production check fails. It is the same job
+that runs every Monday; see [Keeping HySite Up to Date](Keeping-HySite-Up-to-Date). The submodule
+update is part of it.
 
 ### exit the connection
 
@@ -143,13 +148,10 @@ sudo apt-get upgrade -y
 exit
 ```
 
-### Clear the Docker files
+### Docker disk space
 
-This will help free up disk space by removing the Docker files and cache data after completing the update process. 
-
-```
-docker system prune --all --force 
-```
+The update job prunes unused images and old build cache itself. Don't run `docker system prune --all`
+on the server: it would delete the `:previous` images the job keeps for a rollback.
 
 ## (option 2) restart the containers only 
 Consider this option if you have already run the `update.sh` script and do not want to rebuild the containers. This command logs into the Hypdata Catalog server and restarts the Docker containers, which refreshes the API settings and allows you to see changes to the summary data.
