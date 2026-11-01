@@ -13,7 +13,8 @@ weekly update job, shaped by what the upgrades showed can reasonably be automate
 
 ## Why this order
 
-The update job (branch `main`, wiki page "Keeping HySite Up to Date") is written and tested in a
+The update job (then in HySite's `scripts/`, since 2026-10-31 in HyRoute's `update/`; wiki page "Keeping the
+server up to date") is written and tested in a
 sandbox but not installed on the server. Installing it first would mean automating steps we have not yet
 done by hand on this server. Doing the upgrades first gives three things: the upgrades themselves, a
 record of what each one needed (commands, checks, surprises, time), and the evidence to decide what
@@ -26,7 +27,7 @@ the job should do on its own, what it should only test and report, and what stay
 | 1 | MongoDB | 8.2.9 (end of life) | 9.0 (supported to 2031) | Yes, on a full copy of production | Must go through 8.3. Wiki page "MongoDB Upgrade Plan". |
 | 2 | Python packages and base images (rebuild) | whatever the last build installed | newest | Partly: the sandbox builds use today's packages and pass | Every rebuild is this upgrade, since `requirements.txt` is unpinned. |
 | 3 | Dockerfile housekeeping | | | No | Small fixes found in the survey (below). Goes with #2. |
-| 4 | Python 3.14 → 3.15 (backend), 3.13 → 3.15 (frontend) | 3.14 / 3.13 | 3.15 | Backend on 3.15rc: same API output as 3.14 | No `python:3.15-alpine` image on Docker Hub yet (checked 2026-10-09). Wait for it. |
+| 4 | Python 3.14 → 3.15 (backend), 3.13 → 3.15 (frontend) | 3.14 / 3.13 | 3.15 | Backend on 3.15rc: same API output as 3.14 | No `python:3.15-alpine` image on Docker Hub yet (checked 2026-10-09). Wait for it. **Done 2026-10-30:** image available (3.15.2); tested in the sandbox (29/29, 45/45 pages identical to 3.14) and merged into `caleb/build`. |
 | 5 | web2py | master (Oct 2026) | | Done | Upgraded and hardened in `main`; nothing more this round. |
 | 6 | nginx | `nginx:alpine` (floats) | | | Comes with #2; the security headers and limits are already in `main`. |
 | 7 | Server: Ubuntu, kernel, Docker | unknown from here | | No | Owner's check (`uname -r`, `docker version`); see the MongoDB plan's kernel note. |
