@@ -11,8 +11,9 @@
 * [Updating HypatiaCatalog.com](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com)
 * [Web2py Framework Update](https://github.com/HypatiaOrg/HySite/wiki/Web2py-Framework-Update)
 * [Updating the MongoDB Server version](https://github.com/HypatiaOrg/HySite/wiki/Updating-the-MongoDB-Server-version)
-* [Keeping HySite Up to Date](https://github.com/HypatiaOrg/HySite/wiki/Keeping-HySite-Up-to-Date): the weekly update job (tests, deploys, rolls back)
-* [Upgrade Sequence October 2026](https://github.com/HypatiaOrg/HySite/wiki/Upgrade-Sequence-October-2026)
+* [Keeping the server up to date](https://github.com/HypatiaOrg/HySite/wiki/Keeping-the-server-up-to-date): the weekly update job in HyRoute (tests, deploys, rolls back, every site on the server)
+* [Upgrade Sequence October 2026](https://github.com/HypatiaOrg/HySite/wiki/Upgrade-Sequence-October-2026) and the [Deployment Record October 2026](https://github.com/HypatiaOrg/HySite/wiki/Deployment-Record-October-2026)
+
 # Running
 
 * Development and deployment options with [.evn File Configuration](https://github.com/HypatiaOrg/HySite/wiki/.evn-file-configuration)
