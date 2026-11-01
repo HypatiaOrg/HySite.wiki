@@ -134,13 +134,13 @@ sudo apt-get upgrade -y
 ### Run the update job
 
 ```bash
-/home/ubuntu/HySite/scripts/update.sh
+~/HyRoute/update/run.sh
 ```
 
 Since October 2026 this starts the weekly update job and follows its log: newest versions, tested on
 the sample database, then deployed, with a rollback if the production check fails. It is the same job
-that runs every Monday; see [Keeping HySite Up to Date](Keeping-HySite-Up-to-Date). The submodule
-update is part of it.
+that runs every Monday, from the server's repository HyRoute; see
+[Keeping the server up to date](Keeping-the-server-up-to-date). The submodule update is part of it.
 
 ### exit the connection
 
