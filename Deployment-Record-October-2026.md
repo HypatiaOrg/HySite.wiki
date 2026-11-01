@@ -23,6 +23,10 @@ Branch to deploy: `main`. Server: the Ubuntu AWS VM behind the HTTPS wrapper. Da
       **Not on 2026-10-10** ("not found"). Section E is skipped this time; `claude/python-3.15` stays unmerged.
       If yes: set both `BASE_IMAGE` defaults in `compose.yaml` to `python:3.15-alpine`, run the test stack
       (section F) in the sandbox, commit. Both services passed on `3.15-rc-alpine` on 2026-10-09.
+      **Done 2026-10-30:** `python:3.15-alpine` (3.15.2) is on Docker Hub. Both services built and tested on
+      the test stack in the sandbox: 29/29 smoke checks, all 45 captured pages and API responses identical to
+      the same code on `python:3.14-alpine` (3.14.10). Merged into `caleb/build` (`claude/python-3.15`); the
+      weekly update job deploys it after the merge to `main`.
 - [x] Baseline of the live site, from the sandbox: smoke test and page capture of https://hypatiacatalog.com
       (section F). Keep the capture file; it is the "before" for every comparison below.
       Done 2026-10-10 12:05 sandbox time: `captures/2026-10-10-before-deploy.json` (40 pages,
@@ -271,3 +275,86 @@ up yet. Two runs by hand:
 
 Still open: msmtp/SES for the failure email; delete the January leftovers under `mongo/`; keep
 `mongo/data-8.2` a few weeks; `.previous_commit` from section C can go.
+
+**2026-10-30:** the failure email works: a Gmail account with an app password, sent by `scripts/send_mail.py`
+(no mail program on the server), settings `ALERT_SMTP_*` in `update.env`, tested with
+`systemctl start hysite-alert@test.service`. The first attempts failed on a typo in the address (a hyphen for a
+dot); Gmail rejects the login and hangs up, which the script now reports as Gmail's own reply. The
+MongoDB 8.2 data directory, the dumps and the backup volume were deleted the same day.
+
+## K. CWSite joins the update job (2026-10-30)
+
+The CWSite page (calebwheeler.com, container `cw-nginx`, port 3333) ran a `nginx:latest` pulled once in
+January 2025 and never again; an nginx advisory in late October 2026 brought it up. Changes:
+
+- CWSite `compose.yaml` (branch `claude/update-job` in the CWSite repository): `image: ${NGINX_IMAGE:-nginx:alpine}`.
+- HySite `scripts/hysite_update.sh` (branch `claude/cwsite-in-update-job` → `caleb/build`): `HYSITE_EDGE_COMPOSE`
+  becomes a list, `HYSITE_NGINX_COMPOSE` (default: HyRoute and CWSite), each recreated with the tested
+  `NGINX_IMAGE` and checked to be running; `HYSITE_NGINX_CHECK_URLS` lists addresses that must answer 200.
+  A failure rolls everything back, those sites included. `scripts/rollback.sh` recreates them too.
+
+Server steps, in this order:
+
+1. In `~/CWSite`: `git pull`, merge or check out the branch, then `docker compose up --detach` (pulls
+   today's `nginx:alpine`; this is the vulnerability fix, before the job ever runs).
+2. `/etc/hysite/update.env`: replace the `HYSITE_EDGE_COMPOSE` line with
+   `HYSITE_NGINX_COMPOSE="/home/ubuntu/HyRoute/compose.yaml /home/ubuntu/CWSite/compose.yaml"` and add
+   `HYSITE_NGINX_CHECK_URLS="https://calebwheeler.com/"`. No `install.sh` needed: systemd reads the file on
+   every start.
+3. After `caleb/build` reaches `main`: Monday's run (or `scripts/update.sh`) recreates `cw-nginx` with the
+   pinned image and checks https://calebwheeler.com/ along with the production smoke test.
+
+**2026-10-30, later:** the CWSite page is now a Next.js site (branch `claude/nextjs` in CWSite): `next build`
+exports plain files, the Dockerfile builds them with Node.js and puts them on nginx, so nothing but nginx runs.
+HySite's job (branch `claude/nginx-build` → `caleb/build`) now runs `build --pull` before `up` for each
+sibling compose file, so CWSite is rebuilt on the tested nginx image; for HyRoute (no build section) that is a
+no-op. Server steps: merge and pull both; in `~/CWSite` run `docker compose up --detach --build` once (or
+let Monday's run do it).
+
+**2026-10-30, night:** HyRoute and CWSite deploy by `git push server main` from the owner's computer (the
+server's checkouts have `receive.denyCurrentBranch=updateInstead`; no token on the server). The job (HySite
+`claude/sibling-sites` → `caleb/build`) counts a new commit there as a change, builds CWSite in the test step,
+and on a failed deploy resets the checkout to the commit deployed before. READMEs of both repositories say
+how (CWSite `claude/nextjs`, HyRoute `claude/push-deploy`, both to push from the owner's computer).
+
+**2026-10-31, 21:19 UTC: deployment A (administration).** `main` at `afd88f56` = the sibling-site update job
+(`8ca1975`, `a9d0f2f`), web2py at upstream master `abde274d`, the `.gitignore` reorganisation. The owner pushed
+CWSite (`5bf49c4`, the Next.js site) and HyRoute (`51261a4`) into the server's checkouts with `git push server
+main` (ssh alias `hysite`; an old full-address remote needed `git remote set-url`), pulled HySite by hand, then
+ran `scripts/update.sh`: 2 min 8 s end to end; test step 76 s with the Node image download and a 22 s CWSite
+build; 29 of 29 on the sample database and on production; frontend-web2py recreated (web2py), the edge and
+cw-nginx recreated; report emailed to both addresses. From the sandbox afterwards: calebwheeler.com `/` and
+`/cold-brew/` 200 as Next.js pages, `/nothing/` 404 from the exported page; hypatiacatalog.com 200 with HSTS.
+The plotly work (deployment B) waits for the science team's review on `claude/plotly-build`.
+
+**2026-10-31, late: the update job moves to HyRoute (deployment D, not yet on the server).** The orchestration
+(`update/update.sh` with its helpers, units, settings template, installer) now lives in HyRoute, the server's
+repository, deployed by push like the sites and never self-updating; HySite keeps the tools the job calls.
+Settings `/etc/hyroute/update.env` with `UPDATE_NGINX_SITES` (directories), `UPDATE_CHECK_URLS`,
+`UPDATE_REPORT_EMAIL`; units `site-update.*`; state `~/HyRoute/.update/`; `update/install.sh` moves settings
+and state and retires the old units. Sandbox: the four scenarios (deployed, unchanged, test_failed,
+rolled_back) passed through the relocated job between 21:50 and 21:55 UTC with CWSite as the nginx site.
+Server steps: deploy plan section 9.
+
+**2026-10-31, 22:03 UTC: deployment D, first attempt.** `sudo ~/HyRoute/update/install.sh` moved the settings
+and state and retired HySite's units; the test email passed; `update/run.sh` pulled HySite `99a17cc` (the
+job's files removed there), tested 29 of 29, deployed, then the cold brew page check failed (404) and the
+job rolled back, CWSite to `5bf49c4`. Cause: the CWSite commit on the server was a test commit ("remove the
+page") made by the agent in the shared checkout while rehearsing the rollback, and pushed by the owner
+within its 80-second life. The rollback also reset HyRoute's checkout to `51261a4`, removing `update/`
+under the running job: no end record, no report. Fix `6ff98d1`: the job never resets its own repository.
+Recovery steps: deploy plan section 9. Lesson recorded: test commits only in throwaway clones.
+
+**2026-10-31, 22:20 UTC: deployment D live.** After the fix (`6ff98d1`, the job never resets its own
+repository) was merged and pushed into the server's HyRoute checkout, `~/HyRoute/update/run.sh` ran clean:
+run `2026-10-31T22-20-07Z`, 1 min 14 s, HySite `99a17cc` deployed (the HyRoute commit was the change),
+29 of 29 on the sample database and on production, recorded in `hysite_ops`, report emailed. The weekly
+timer is `site-update.timer`, Monday 06:17 UTC. Deployment C (CWSite's single colour scheme) is not live
+yet: the server's CWSite checkout is still at `5bf49c4` after the rollback; a push of `main` (`9013c11`)
+and a run remain.
+
+**2026-10-31, 22:24 UTC: deployment C live.** After `git push server main` put CWSite at `9013c11`,
+`~/HyRoute/update/run.sh` (run `2026-10-31T22-24-32Z`, 1 min 44 s) built the site with its three routes,
+recreated `cw-nginx`, passed 29 of 29 on the sample database and on production, and emailed the report.
+calebwheeler.com serves the single brown/mint scheme (`color-scheme: dark`) whatever the visitor's system
+prefers. With this, deployments A, C and D of 2026-10-31 are complete; B (plotly) waits for the review.
