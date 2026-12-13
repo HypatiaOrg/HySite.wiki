@@ -22,9 +22,10 @@
 
 # Git and GitHub
 
-* [Why-Git-and-GitHub?](https://github.com/HypatiaOrg/HySite/wiki/Why-Git-and-GitHub%3F)
+* [Why Git and GitHub?](https://github.com/HypatiaOrg/HySite/wiki/Why-Git-and-GitHub%3F)
 * [Git Best Practices](https://github.com/HypatiaOrg/HySite/wiki/Git-Best-Practices)
 * [Initial Setup Git and GitHub](https://github.com/HypatiaOrg/HySite/wiki/Initial-Setup-Git-and-GitHub)
+* [Git with AI: How Changes Reach the Website](https://github.com/HypatiaOrg/HySite/wiki/Git-with-AI:-how-changes-reach-the-website)
 
 # Architecture and Design
 * [Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design)
