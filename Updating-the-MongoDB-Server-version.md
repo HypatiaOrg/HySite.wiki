@@ -3,7 +3,7 @@
 > **Where things stand (2026-10-10):** production runs **MongoDB 9.0.2**, the long-term release line
 > (patched until 2031). It got there by **route B** below: a fresh 9.0 database built from a dump with
 > `scripts/restore_mongo.sh`, because the in-place path was blocked by the kernel check. Patch releases
-> within 9.0 arrive through the weekly update job ([Keeping the server up to date](Keeping-the-server-up-to-date));
+> within 9.0 arrive through the weekly update job ([Keeping the server up to date](Keeping-the-Server-Up-to-Date));
 > a new release line (10.0, in a few years) is a manual job: use route B again.
 >
 > The page keeps the full plan and record of October 2026, since the reasoning matters next time.

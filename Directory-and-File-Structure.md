@@ -7,23 +7,25 @@ The [root](https://github.com/HypatiaOrg/HySite/tree/main) layout of the HySite 
 1. Contain all files for a single Docker container application
     * [**backend**](https://github.com/HypatiaOrg/HySite/wiki/Directory-and-File-Structure#backend---api-and-pipeline-python-container) Python-Django (API Pipeline)
     * [**frontend-web2py**](https://github.com/HypatiaOrg/HySite/wiki/Directory-and-File-Structure#frontend-web2py---user-facing-website-container) Python-Web2py (classic frontend)
-    * **frontend** JavaScript-React-NEXT.js (experimental frontned)
+    * [**frontend**](https://github.com/HypatiaOrg/HySite/tree/main/frontend) JavaScript-React-Next.js (the redesigned frontend, shown at new.hypatiacatalog.com; see [The Two Frontends](https://github.com/HypatiaOrg/HySite/wiki/The-Two-Frontends))
     * [**mongo**](https://github.com/HypatiaOrg/HySite/wiki/Directory-and-File-Structure#mongo---persistent-storage-for-mongodb-database) (Database Files)
     * [**nginx**](https://github.com/HypatiaOrg/HySite/wiki/Directory-and-File-Structure#nginx---file-server-container-configuration) (Web server configuration)
-2. Contain bash Scripts used for testing and deployments. 
-    * [**scripts**](https://github.com/HypatiaOrg/HySite/tree/main/scripts) bash
+2. Contain scripts used for testing and deployments. 
+    * [**scripts**](https://github.com/HypatiaOrg/HySite/tree/main/scripts) Python, JavaScript and bash: the smoke test, the browser checks, the version refresh for the weekly update job, the sample-database export, the database backup and restore, and the Next.js frontend's on/off switch
 
 Likewise, all *files* in the root directory are either:
 1. Are scoped to act on the repository as a whole.
     * **.env** (unversioned file with HypataCatalog secrets and configurations)
     * [**example.env**](https://github.com/HypatiaOrg/HySite/blob/main/example.env) (versioned, showing examples of secrets and configurations)
+    * [**compose.test.yaml**](https://github.com/HypatiaOrg/HySite/blob/main/compose.test.yaml) and [**test.env**](https://github.com/HypatiaOrg/HySite/blob/main/test.env) (run the whole site against the small sample database in `mongo/test_data`, with no access to production)
     * [**compose.yaml**](https://github.com/HypatiaOrg/HySite/blob/main/compose.yaml) (A Docker file that orchestrates containers, passes configuration settings, sets network and file system configurations)
     * [**.gitignore**](https://github.com/HypatiaOrg/HySite/blob/main/.gitignore) (list files and directories that should not be version controlled)
     * [**.gitmodules***](https://github.com/HypatiaOrg/HySite/blob/main/.gitmodules) (list other git repositories used for HySite, web2py in this case.)
 2. Are for people to read
     * [**CODE_OF_CONDUCT.md**](https://github.com/HypatiaOrg/HySite/blob/main/CODE_OF_CONDUCT.md) (The rules of decorum for participating in the HySite Repository)
     * [**LICENSE**](https://github.com/HypatiaOrg/HySite/blob/main/LICENSE) (The rules for using our code base)
-    * [**README.md**](https://github.com/HypatiaOrg/HySite/blob/main/README.md) (More information and Links for the HySite repository)
+    * [**README.md**](https://github.com/HypatiaOrg/HySite/blob/main/README.md) (A short introduction with links; the documentation is this wiki)
+    * [**CLAUDE.md**](https://github.com/HypatiaOrg/HySite/blob/main/CLAUDE.md) (How the project likes work to be done, written for AI coding agents and the people working with them)
 
 <img width="339" alt="image" src="https://github.com/user-attachments/assets/6895965b-2d36-44fe-8c5c-455b9a39b641" />
 
@@ -45,9 +47,11 @@ The complete routing of the Hypatia Catalog is contained in a private repository
 
 # mongo - Persistent storage for MongoDB Database
 
-The [mongo](https://github.com/HypatiaOrg/HySite/tree/main/mongo) directory contains a single [.gitignore](https://github.com/HypatiaOrg/HySite/blob/main/mongo/.gitignore) file that instructs Git version control to ignore everything in this directory except the `.gitignore` file itself. We do not want any database files to be version-controlled, as we separate data and code management.
+The [mongo](https://github.com/HypatiaOrg/HySite/tree/main/mongo) directory holds the database's files in `mongo/data`, where a [.gitignore](https://github.com/HypatiaOrg/HySite/blob/main/mongo/data/.gitignore) file instructs Git version control to ignore everything except the `.gitignore` file itself. We do not want any database files to be version-controlled, as we separate data and code management.
 
-If you run a local MongoDB container instance, those files are configured to appear in this directory. This allows the database to persist between container deployments. When we make significant changes to the data structures, we typically run a local MongoDB instance for testing.
+Three things in this directory are version-controlled: `deploy.yaml` and `local.yaml`, the MongoDB configurations with and without TLS (the `DATABASE_TYPE` setting chooses one, see [The .env File](https://github.com/HypatiaOrg/HySite/wiki/.evn-file-configuration)), and `test_data`, the small sample database that the test stack loads. Database copies made by `scripts/backup_mongo.sh` go to `mongo/backups`, which Git ignores.
+
+If you run a local MongoDB container instance, those files are configured to appear in `mongo/data`. This allows the database to persist between container deployments. When we make significant changes to the data structures, we typically run a local MongoDB instance for testing.
 
 
 > [!TIP]
@@ -69,7 +73,7 @@ The [frontend-web2py](https://github.com/HypatiaOrg/HySite/tree/main/frontend-we
 
 The Dockerfile's last steps are adding the files to create the HypatiaCatalog Website, so if you only change these files and call `docker compose up --build`, all the other steps will be cached, and the build will happen rapidly. For debugging, you can all add `from warnings import warn` and then use the `warn("Your custom warning message here")` function to add a test to the Docker logs for debugging.
 
-If you find yourself making enough changes, you should have the files automatically get updated in the running container. This is done by uncommenting the line `# - "./Web2Hy/app:/home/python_kid/web2py_app/applications/hypatia:rw"` in the [compose.yaml](https://github.com/HypatiaOrg/HySite/blob/0c1c006eb6b60e31f8037157fc2322e98e015839/compose.yaml#L37C13-L37C83). This creates a volume with the local file system where you are making changes that will be used each time you refresh the webpage or system you are working on.
+If you find yourself making enough changes, you should have the files automatically get updated in the running container. This is done by uncommenting the line `# - "./frontend-web2py/app:/home/python_kid/web2py_app/applications/hypatia:rw"` in the [compose.yaml](https://github.com/HypatiaOrg/HySite/blob/main/compose.yaml). This creates a volume with the local file system where you are making changes that will be used each time you refresh the webpage or system you are working on.
 
 ### Running Web2py on Your Local System's Python
 

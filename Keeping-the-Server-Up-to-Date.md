@@ -23,16 +23,23 @@ Every Monday at about 06:17 UTC, `site-update.timer` starts `site-update.service
 1. code       git fast-forward to origin/main
 2. versions   scripts/refresh_versions.py: newest image digests + package lock files
 3. changed?   nothing new since the last deploy → record "unchanged", stop
-4. test       build the whole site, run it on the sample database, 34 smoke tests
+4. test       build the whole site, run it on the sample database, run the smoke tests
                  fail → put the previous versions back, record "test_failed", email, stop
 5. deploy     rebuild production, recreate changed containers (old images kept as :previous),
               smoke test production
                  fail → roll back to the previous images and versions, record "rolled_back", email
 6. record     every step goes to the hysite_ops.deployments collection
 7. report     a summary of the run by email, if UPDATE_REPORT_EMAIL is set
+8. next       while the Next.js frontend is switched on: smoke test new.hypatiacatalog.com
+                 fail → record "demo_failed", email; production stands and is not rolled back
 ```
 
 Production is never changed unless the tests passed, and a failed deploy undoes itself.
+
+Step 8 runs only while the `next` profile is in the server's `.env` (see
+[The Two Frontends](https://github.com/HypatiaOrg/HySite/wiki/The-Two-Frontends)). The Next.js frontend is then a container of the production
+stack, built and started by step 5 with the rest, and step 8 checks its pages after production is deployed or
+found unchanged, never after a rollback.
 
 ## Where the job lives
 
@@ -49,7 +56,7 @@ the job calls (`scripts/refresh_versions.py`, `compose.test.yaml`, `scripts/smok
 | What | Where | Edited by |
 |---|---|---|
 | Packages each service needs, **unpinned** | `backend/requirements.txt`, `frontend-web2py/requirements.txt` (git) | People |
-| Image tags to follow | `compose.yaml` (git): `BACKEND_BASE_IMAGE`, `FRONTEND_BASE_IMAGE`, `MONGO_IMAGE`, `NGINX_IMAGE`, e.g. `${BACKEND_BASE_IMAGE:-python:3.14-alpine}`, `${MONGO_IMAGE:-mongo:9.0}` | People |
+| Image tags to follow | `compose.yaml` (git): `BACKEND_BASE_IMAGE`, `FRONTEND_BASE_IMAGE`, `NEXT_BASE_IMAGE`, `MONGO_IMAGE`, `NGINX_IMAGE`, e.g. `${BACKEND_BASE_IMAGE:-python:3.15-alpine}`, `${MONGO_IMAGE:-mongo:9.0}` | People |
 | Exact image versions (tag@sha256 digest) | `versions.env` on the server (not in git) | The update job |
 | The nginx sites' images (the HTTPS edge in HyRoute, the CWSite page) | Their `compose.yaml` files follow `nginx:alpine` with `${NGINX_IMAGE:-nginx:alpine}`; the job recreates each `nginx` service with the `NGINX_IMAGE` it tested and checks that the sites answer (`UPDATE_NGINX_SITES` and `UPDATE_CHECK_URLS` in `update.env`) | The update job |
 | Exact package versions | `backend/requirements.lock`, `frontend-web2py/requirements.lock` on the server (not in git) | The update job |
@@ -65,10 +72,10 @@ like it always has.
 | HyRoute `update/update.sh` | The update job |
 | `scripts/refresh_versions.py` | Resolves the newest versions into `versions.env` and the lock files |
 | HyRoute `update/deployments.py` | Records, lists and restores runs in `hysite_ops.deployments` |
-| `compose.test.yaml`, `test.env` | Run the whole site against the sample database, on port 8081, next to production |
+| `compose.test.yaml`, `test.env` | Run the whole site against the sample database, next to production: the web2py frontend on port 8081, the Next.js frontend on port 8083 |
 | `mongo/test_data/` | The sample database: the summary document, 30 stars and their exoplanet data |
 | `scripts/make_test_data.py` | Exports the sample database (read-only) |
-| `scripts/smoke_test.py` | Checks 34 pages, API endpoints and large requests |
+| `scripts/smoke_test.py` | Checks the pages, API endpoints and large requests of a running site: `smoke_test.py <url>` for the web2py frontend, `smoke_test.py next <url>` for the Next.js one |
 | HyRoute `update/run.sh` | Run the update job now and follow its log |
 | HyRoute `update/rollback.sh` | Roll production back by hand |
 | HyRoute `update/send_alert.sh` | Emails the log when the job fails |

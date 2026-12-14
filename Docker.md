@@ -75,7 +75,12 @@ docker compose down
 
 # Delete all cached data not being used by running containers
 
-Do this periodically to free up space on your computer or the website server.
+Do this periodically to free up space on your own computer.
+
+> [!WARNING]
+> Do not run this on the website server. The weekly update job prunes unused images itself, and this command
+> would delete the `:previous` images it keeps for a rollback
+> (see [Keeping the Server Up to Date](https://github.com/HypatiaOrg/HySite/wiki/Keeping-the-Server-Up-to-Date)).
 
 ```bash
 docker system prune --all --force

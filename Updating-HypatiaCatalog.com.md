@@ -38,6 +38,9 @@ While it is possible to run this in the Python Console in PyCharm, the `argparse
 > [!TIP]
 > For a visual representation and more information about the data upload script, see the [Data Pipeline section of the Application Design](https://github.com/HypatiaOrg/HySite/wiki/Application-Design#data-pipeline) wiki page. 
 
+> [!TIP]
+> If the run stops because SIMBAD, the Gaia archive, or MAST is not answering, see [Data Pipeline When a Service is Down](https://github.com/HypatiaOrg/HySite/wiki/Data-Pipeline-When-a-Service-is-Down).
+
 To see all the options for this script,
 add the help flag, for example:
 ```bash
@@ -84,6 +87,8 @@ These steps are found in the following Wiki Page:
 The public is the database used by the live website. 
 It makes a copy of the data in the test database 
 and moves it to the public database.
+Which collections are copied, and what stays in the pipeline's own database, is described in
+[Where the website's data lives](https://github.com/HypatiaOrg/HySite/wiki/Application-Design#where-the-websites-data-lives).
 
 This creates duplicate database entries that were created in the previous step.
 We run the same update script, but now we add the `--publish` flag to the command
@@ -92,7 +97,7 @@ to run a separate definition that updates the public database.
 
 ## Docker environment (option 1)
 This requires that any changes have been pushed to the repository
-and are on the main branch or the caleb/no-api branch for the Web2py repository.
+and are on the `main` branch.
 
 ```bash
 docker compose run --rm django-api python update.py --publish
@@ -140,7 +145,7 @@ sudo apt-get upgrade -y
 Since October 2026 this starts the weekly update job and follows its log: newest versions, tested on
 the sample database, then deployed, with a rollback if the production check fails. It is the same job
 that runs every Monday, from the server's repository HyRoute; see
-[Keeping the server up to date](Keeping-the-server-up-to-date). The submodule update is part of it.
+[Keeping the server up to date](Keeping-the-Server-Up-to-Date). The submodule update is part of it.
 
 ### exit the connection
 
@@ -154,7 +159,7 @@ The update job prunes unused images and old build cache itself. Don't run `docke
 on the server: it would delete the `:previous` images the job keeps for a rollback.
 
 ## (option 2) restart the containers only 
-Consider this option if you have already run the `update.sh` script and do not want to rebuild the containers. This command logs into the Hypdata Catalog server and restarts the Docker containers, which refreshes the API settings and allows you to see changes to the summary data.
+Consider this option if you have already run the update job (option 1) and do not want to rebuild the containers. This command logs into the Hypdata Catalog server and restarts the Docker containers, which refreshes the API settings and allows you to see changes to the summary data.
 
 ```
 ssh hysite "docker compose --file /home/ubuntu/HySite/compose.yaml restart"

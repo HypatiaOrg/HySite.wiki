@@ -11,7 +11,7 @@
 * [Updating HypatiaCatalog.com](https://github.com/HypatiaOrg/HySite/wiki/Updating-HypatiaCatalog.com)
 * [Web2py Framework Update](https://github.com/HypatiaOrg/HySite/wiki/Web2py-Framework-Update)
 * [Updating the MongoDB Server version](https://github.com/HypatiaOrg/HySite/wiki/Updating-the-MongoDB-Server-version)
-* [Keeping the server up to date](https://github.com/HypatiaOrg/HySite/wiki/Keeping-the-server-up-to-date): the weekly update job in HyRoute (tests, deploys, rolls back, every site on the server)
+* [Keeping the server up to date](https://github.com/HypatiaOrg/HySite/wiki/Keeping-the-Server-Up-to-Date): the weekly update job in HyRoute (tests, deploys, rolls back, every site on the server)
 * [Upgrade Sequence October 2026](https://github.com/HypatiaOrg/HySite/wiki/Upgrade-Sequence-October-2026) and the [Deployment Record October 2026](https://github.com/HypatiaOrg/HySite/wiki/Deployment-Record-October-2026)
 * [Data Pipeline When a Service is Down](https://github.com/HypatiaOrg/HySite/wiki/Data-Pipeline-When-a-Service-is-Down)
 
@@ -20,7 +20,8 @@
 * Development and deployment options with [.evn File Configuration](https://github.com/HypatiaOrg/HySite/wiki/.evn-file-configuration)
 * Some basic commands for [Docker](https://github.com/HypatiaOrg/HySite/wiki/Docker)
 * Make your own local Star name cross-matching database with [Star Name Database Walkthrough](https://github.com/HypatiaOrg/HySite/wiki/Star-Name-Database-Walkthrough)
-* read-only user management, see [Database Users](https://github.com/HypatiaOrg/HySite/wiki/Database-users)
+* [The Two Frontends](https://github.com/HypatiaOrg/HySite/wiki/The-Two-Frontends): the web2py site and the Next.js site, and how the second is switched on and off
+* Who can log in to the database and how to make a user, see [Database Users](https://github.com/HypatiaOrg/HySite/wiki/Database-users)
 
 # Git and GitHub
 

@@ -10,6 +10,8 @@ Four Docker containers are working in concert for the Hypatia Server
 * The Python Django **API** that fetches Database Queries from a custom URL pattern
 * The MongoDB **Database** that houses the indexes, Hypatia data, providing fast search, retrieval, and calculations.
 
+A fifth container, the Next.js **Frontend**, runs beside these when it is switched on. It is the redesigned website, shown at new.hypatiacatalog.com, and it uses the same API and database; see [The Two Frontends](https://github.com/HypatiaOrg/HySite/wiki/The-Two-Frontends). The Figure below does not show it.
+
 Aside from the Docker containers with one running software per container, we also have several shared file systems called Volumes in Docker. These allow us to share files and have persistent storage between container builds/upgrades. We use several volumes in the composition.ymal file, we only show one in the Figure below, where we store the **User Settings** that save the state of the plots and data table at [hypatiacatalog.com/hypatia/default/launch](https://hypatiacatalog.com/hypatia/default/launch). There is also **Persistent Storage** on the file system of the AWS VM used to house the raw files for our MongoDB database.
 
 While each container is modulized only to run a single piece of software, they are networked together to create the HypatiaCatalog website as a whole application. Specific ports are configured for inter-container communication. Outside ports on the AWS server pass https (port 443) and http (port 80) communication, as well as a port for SSH connections and an interface with the MongoDB database container for data upload from our processing pipeline.  
@@ -49,6 +51,16 @@ Another key design feature is that our pipeline is designed to work in a Docker 
 For example, at the HypatiaCatalog, we like using the latest Python versions for the feature improvements. As a result, we are not looking at backward compatibility with older versions of Python. This is usually fine for our student developers or anyone installing Python for the first time. However, if you have used Python for years on many projects, you may not want to upgrade your favorite conda environment and risk breaking something else. This is where Docker can be helpful, as it allows a developer to run Python and the HypatiaCatalog code in the same environment supported for the Websites API. Once a developer is done with the HypatiaCatalog Docker environment, those files can be deleted, and no changes are ever needed to other Python environments.
 
 ![image](https://github.com/user-attachments/assets/9f85fcde-cdb6-4448-b9cc-f6140f8f8a92)
+
+## Where the website's data lives
+
+The website reads one database, named by `MONGO_DATABASE` (`public` on the server): the catalog
+(`hypatiaDB`), its summary (`summary`) and the planet table (`nea`). The `metadata` database belongs to the
+data pipeline: the star names (`stars`), the TESS Input Catalog records (`tic`), the Gaia records
+(`gaiadr1` to `gaiadr3`), the pipeline's working copy of the planet table (`nea`) and, since 2026-12-13, the
+rows of the catalog file a run was made from (`catalogs`). A pipeline upload copies the planet table beside
+the catalog it made, and `python update.py --publish` copies all three collections to the public database;
+`python update.py --export-nea` is the one-off that copies the planet table alone.
 
 ---
 ---

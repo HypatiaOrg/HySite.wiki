@@ -58,22 +58,22 @@ Purple boxes are Claude's work, yellow ones are a person's, green is automatic.
 
 ## The branches
 
-A branch is a named line of work. Three kinds matter here.
+A branch is a named line of work. Two kinds matter here.
 
 | Branch | What it is | Who changes it |
 |---|---|---|
-| `main` | What hypatiacatalog.com runs | Maintainers only, by merging a reviewed pull request |
-| `caleb/next` | The redesigned site at new.hypatiacatalog.com | Maintainers; Claude merges its tested side branches here when asked |
+| `main` | Both sites: hypatiacatalog.com and the redesigned site shown at new.hypatiacatalog.com | Maintainers only, by merging a reviewed pull request |
 | `claude/<topic>` | One change in progress | Claude |
 
-The two sites are developed together, so each change is made twice: once for `main` and once for
-`caleb/next`. That is why branch names often come in pairs, such as `claude/api-help-link-main` and
-`claude/api-help-link`.
+Since 2026-12-13 both sites live on `main` and share one API (see [The Two Frontends](https://github.com/HypatiaOrg/HySite/wiki/The-Two-Frontends)),
+so a change is made once, for both sites, in one commit. Before that the redesigned site had a branch of its
+own, `caleb/next`, and each change was made twice; that is why older branch names come in pairs, such as
+`claude/api-help-link-main` and `claude/api-help-link`. `caleb/next` is retired.
 
 ```mermaid
 flowchart LR
-    M1["main<br/>(the live site)"] -- "a branch is made" --> P["claude/issue-56-main<br/>(the pull request's branch)"]
-    P -- "one small branch<br/>per change" --> T["claude/topic-main<br/>(a change and its test)"]
+    M1["main<br/>(the live site)"] -- "a branch is made" --> P["claude/issue-56<br/>(the pull request's branch)"]
+    P -- "one small branch<br/>per change" --> T["claude/topic<br/>(a change and its test)"]
     T -- "merged back<br/>once it passes" --> P
     P -- "pull request,<br/>reviewed" --> M2["main<br/>(deployed)"]
 ```
